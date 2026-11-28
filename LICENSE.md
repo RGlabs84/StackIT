@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## Third-party components
-
-StackIT links against Valheim's own assemblies, BepInEx and HarmonyX at build time;
-none of them are redistributed here. Each remains under its own licence and its own
-copyright holders.
-
-`ServerSync.cs` (by Blaxxun) is compiled into `StackIT.dll` to provide server-authoritative
-configuration. It is not covered by the MIT grant above and remains the property of its
-author under its own terms.
