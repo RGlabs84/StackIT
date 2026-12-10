@@ -77,7 +77,10 @@ namespace StackIT
             // Silently stopping at the cap would read as "that is everything there was", so say so.
             if (Targets.Count > max)
             {
-                character.Message(MessageHud.MessageType.TopLeft, $"Harvested {picked} of {Targets.Count} nearby");
+                // Local to this player (never sent to another), so it is a token in the player's own language (9L).
+                character.Message(
+                    MessageHud.MessageType.TopLeft,
+                    Localization.instance.Localize("$stackit_harvested_of", picked.ToString(), Targets.Count.ToString()));
             }
 
             if (ConfigManager.VerboseLogging.Value && picked > 0)
@@ -110,8 +113,7 @@ namespace StackIT
             }
 
             return hoverText + Localization.instance.Localize(
-                "\n[<color=yellow><b>" + KeyLabel(ConfigManager.HarvestAllModifier.Value) + " + $KEY_Use</b></color>] ")
-                + "Harvest all";
+                "\n[<color=yellow><b>" + KeyLabel(ConfigManager.HarvestAllModifier.Value) + " + $KEY_Use</b></color>] $stackit_harvest_all");
         }
 
         /// <summary>Turns a KeyCode into something worth reading on the crosshair.</summary>
@@ -121,15 +123,15 @@ namespace StackIT
             {
                 case KeyCode.LeftShift:
                 case KeyCode.RightShift:
-                    return "Shift";
+                    return "$stackit_key_shift";
 
                 case KeyCode.LeftControl:
                 case KeyCode.RightControl:
-                    return "Ctrl";
+                    return "$stackit_key_ctrl";
 
                 case KeyCode.LeftAlt:
                 case KeyCode.RightAlt:
-                    return "Alt";
+                    return "$stackit_key_alt";
 
                 default:
                     return key.ToString();
@@ -157,7 +159,7 @@ namespace StackIT
                 // m_hideWhenPicked switches off.
                 Pickable pickable = hit.GetComponentInParent<Pickable>();
 
-                // The plant under the cursor was already picked by vanilla before this ran.
+                // The plant under the cursor is left out: this runs in a prefix, so vanilla picks it itself right after.
                 if (pickable == null || pickable == origin || !Seen.Add(pickable))
                 {
                     continue;

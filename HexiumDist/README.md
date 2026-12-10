@@ -1,9 +1,11 @@
 <!-- README schema v3 -->
 <!-- README schema v3.1 -->
+<!-- README schema v4 -->
+<!-- README schema v4.1 -->
 # 📦 StackIT
 
 ![ᛖ STACKIT · CARRY MORE, CARRY IT FURTHER](https://img.shields.io/badge/STACKIT-CARRY_MORE%2C_CARRY_IT_FURTHER-a0522d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDUgNUw5IDFWMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NhOWY4YiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
-![VERSION · 0.3.3](https://img.shields.io/badge/VERSION-0.3.3-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.4.0](https://img.shields.io/badge/VERSION-0.4.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![SERVER & CLIENT · THE SERVER DECIDES](https://img.shields.io/badge/SERVER_%26_CLIENT-THE_SERVER_DECIDES-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 📦 **3×** | 🪶 **0.5×** | 🗝️ **50** | 🌾 **Shift + E** |
@@ -18,20 +20,30 @@ StackIT decides two numbers for every item in the game: **how many fit in a slot
 
 It also stops you pressing E forty times in a berry patch: **hold Shift** and the whole patch comes up at once. The server owns every number and players sync to it, so nobody compares config files. And it never makes weapons, armour or tools stackable, on purpose.
 
+![An open inventory holding full stacks of 150 berries, mushrooms, resin and honey, and 2000 coins, at 213 of 300 weight](https://raw.githubusercontent.com/RGlabs84/StackIT/v0.4.0/screenshots/01-hero.jpg)
+
+*Eight stacks of 150 and a purse of 2000 coins: three times vanilla, and still under the carry limit.*
+
 ---
 
-![ᛞ NEW IN 0.3.3 · KEYS STACK TOO](https://img.shields.io/badge/NEW_IN_0.3.3-KEYS_STACK_TOO-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.4.0 · WHAT YOU CARRY FOLLOWS THE SERVER](https://img.shields.io/badge/NEW_IN_0.4.0-WHAT_YOU_CARRY_FOLLOWS_THE_SERVER-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Everything that isn't gear now stacks.** Items the game keeps at one each now stack to **50**.
+**What you already carry follows a changed setting at once.** Until now a new stack size or weight reached only items you picked up afterwards: a stack in your pack, a chest or on the ground kept the size and weight it was born with until you logged out and in again. Now every stack you hold, store or have dropped takes the new numbers the moment the setting changes, and the weight in the corner of your inventory with them.
 
-| Now stacks | Was |
+![An open inventory with a stack of 600 resin in one slot under a cap of 1000, shown as 600 of 1000](https://raw.githubusercontent.com/RGlabs84/StackIT/v0.4.0/screenshots/02-live-update.jpg)
+
+*Resin was held at 150; Stack Size Overrides was set to Resin:1000 with the inventory open, and the stack grew to 600 in one slot.*
+
+| Now | Was |
 |---|---|
-| 🗝️ **Keys**: Swamp Key, Sealbreaker, Hildir's three keys, and modded keys | one each |
-| 🍯 **Mead bases** and barley wine base | one each |
-| 🍖 **Feasts**, 🐉 **the Dragon Egg**, Hildir's chests, Dyrnwyn fragments, saddles, the barber kit | one each |
-| ⚔️ **Weapons, armour and tools**, and anything with durability or styles | **still never stack** |
+| 🎒 **Held, stored and dropped stacks** follow a changed stack size or weight at once | only items you picked up afterwards did, until you relogged |
+| 🛡️ **A lowered stack size never deletes items.** A stack above the new size stays whole, saved and loaded; it just takes no more | vanilla trims a stack to its size when a pack or chest loads: the excess was lost |
+| 📝 **The server's config file, edited on disk, reaches every player** within a second, with no restart | the server had to be restarted |
+| ⌨️ **Typing a setting applies it once** you stop typing | every keystroke swept every item |
+| 🌍 **The Harvest All hint and message speak ten languages**: the game's own, machine-translated | English only |
+| 🤝 **Required on the server and every player.** A player without StackIT, or on another version, is turned away at the door | a player without it could join, and load a 1000-stack back down to vanilla's |
 
-🔹 `Single Items Stack Size` sets the size; 1 puts them back to one each · 🔹 `Stack Size Overrides` now reach these items too · 🔹 Ships its debug symbols (`StackIT.pdb`) for clearer error reports · 🔹 **Update together:** server and every client run 0.3.3
+🔹 **Update together:** server and every client run 0.4.0; older ones are refused · 🔹 `Verbose Logging` is now yours alone
 
 ---
 
@@ -41,8 +53,8 @@ It also stops you pressing E forty times in a berry patch: **hold Shift** and th
 |---|---|---|
 | 🪶 | you add it to an **existing world** | stacks are **3×** and items weigh **0.5×** from the first launch. That is deliberate: bigger stacks are only worth having if you can carry them. Set `Weight Multiplier` to `1.0` for vanilla weights. |
 | 🏃 | you **sprint** with Shift | Shift is also the Harvest All key: press Use on a bush while still running and you take the whole patch. Change `Harvest All Modifier`, or set `Harvest All` to `false`. |
-| 🤝 | you play on a **server** | install it on the server **and** every player. The server asks for its own StackIT version, so a player on another one is asked to update rather than play with different numbers. |
-| 🔄 | you **update** an older StackIT | your settings carry over, and the per-resource, per-item and weight-bonus settings ship switched off. Nothing moves until you set them. Keys and other single items start stacking at once; set `Single Items Stack Size` to 1 to keep them at one. |
+| 🤝 | you play on a **server** | install it on the server **and** every player. StackIT is required on both ends: a player without it, or on another version, is turned away and asked to update, rather than play with different numbers or load a stack back down to vanilla's size. |
+| 🔄 | you **update** an older StackIT | your settings carry over, and nothing moves until you change one. Every player and the server must update together: 0.4.0 refuses 0.3.x. |
 | 🛡️ | you want **stackable swords** | StackIT will never stack weapons, armour or tools. Chapter I says why. |
 
 ---
@@ -225,9 +237,9 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 
 | Works on its own | Decided by the server | Yours alone |
 |---|---|---|
-| single player and dedicated servers, no extra setup | every stack, weight, carry and pickup setting, pushed on connect and again whenever an admin changes one, no restart | `Harvest All Modifier` |
+| single player and dedicated servers, no extra setup | every stack, weight, carry and pickup setting, pushed on connect and again whenever an admin changes one or the server's config file is edited, no restart | `Harvest All Modifier` · `Verbose Logging` |
 
-> ⚠️ **Versions must match.** The server asks for its own StackIT version; a player on another one is asked to update. `Lock Configuration` (on by default) stops players editing their own copy for bigger stacks. StackIT touches item prefabs only: it never writes to your save.
+> ⚠️ **Versions must match, and everyone needs it.** A player without StackIT, or on another version, is turned away and asked to update. StackIT changes the stack size and weight of items in the game and never writes to your save.
 
 ---
 
@@ -241,7 +253,6 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 | Section | Setting | What it does |
 |---|---|---|
 | 1 - General | `Lock Configuration` | only admins change the settings |
-| 1 - General | `Verbose Logging` | log what was applied on each re-apply |
 | 2 - Settings | `Stack Multiplier` | the global stack multiplier |
 | 2 - Settings | `Max Stack Size` | the ceiling |
 | 2 - Settings | `Single Items Stack Size` | stack size for items the game keeps at one each (1 = leave them at one) |
@@ -265,7 +276,21 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 
 | Section | Settings |
 |---|---|
+| **1 - General** | `Verbose Logging`: what is logged is a personal choice |
 | **7 - Pickup** | `Harvest All Modifier`: a keybind is a matter of taste and keyboard, not balance |
+
+</details>
+
+---
+
+![ᛗ LANGUAGES · TEN, MACHINE-TRANSLATED](https://img.shields.io/badge/LANGUAGES-TEN%2C_MACHINE--TRANSLATED-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDkgN005IDEzVjFMMSA3IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MzlkYjUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
+
+The Harvest All hint (`[Shift + E] Harvest all`) and the message when a harvest hits its cap speak the game's own language: English, German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean and Japanese. **The translations are machine-made and no native speaker has reviewed them.**
+
+<details>
+<summary>🌐 <b>Fix a word, or add your language</b></summary>
+
+Put a file at `BepInEx/config/StackIT/Translations/<Language>/anything.json`, with the game's own language folder name (`German`, `Portuguese_Brazilian`, `Chinese_Trad` ...). It holds only the words you change, later files win, a value of `""` means "not translated yet", an unknown word is ignored with a warning, and a broken file is skipped with a warning. `TEMPLATE-English.json` beside it lists every word. **What stays English:** setting names and descriptions (they are file keys), the log, and the console.
 
 </details>
 
@@ -296,6 +321,7 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 | ![ᚠ Fehu](https://img.shields.io/badge/-FEHU-1b1b1b?style=for-the-badge&labelColor=8b1e1e&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgNUw4IDFNMyA5TDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzVhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | cattle, wealth earned | the toolbox |
 | ![ᚷ Gebo](https://img.shields.io/badge/-GEBO-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxTDkgMTNNOSAxTDEgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgzOWRiNSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the gift, give and take | multiplayer |
 | ![ᛚ Laguz](https://img.shields.io/badge/-LAGUZ-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdiYzc4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | water, the flow | the settings |
+| ![ᛗ Mannaz](https://img.shields.io/badge/-MANNAZ-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxM1YxTDkgN005IDEzVjFMMSA3IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MzlkYjUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | humankind, the folk | the folk: the ten languages |
 | ![ᛟ Othala](https://img.shields.io/badge/-OTHALA-1b1b1b?style=for-the-badge&labelColor=c9a227&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxM0w4IDZMNSAyTDIgNkw4IDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the homestead, heritage | the credits |
 
 </details>

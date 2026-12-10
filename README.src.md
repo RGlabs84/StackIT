@@ -1,9 +1,10 @@
+<!-- README schema v4.1 -->
 <!--
-  SOURCE of the store README (README schema v3.1). Edit THIS file, then run:  python3 fold-package.py
+  SOURCE of the store README (README schema v4.1, forged to v4 markers). Edit THIS file, then run:  python -X utf8 fold-package.py
   The fold forges HexiumDist/README.md from it with ../libs-Tools/readme-forge/forge_readme.py. Never edit that output.
   Numbers come from the code through readme_gen.py; setting names go through {{key ...}} (category and resource names
   are enum names, so they are plain backticks).
-  Converted 2026-11-27 from the 0.3.2/0.3.3 store page (schema v2).
+  Converted 2026-11-27 from the 0.3.2/0.3.3 store page (schema v2); to v4.1 with recorded screenshots 2026-12-10 (0.4.0).
 -->
 # 📦 StackIT
 
@@ -23,20 +24,26 @@ StackIT decides two numbers for every item in the game: **how many fit in a slot
 
 It also stops you pressing E forty times in a berry patch: **hold Shift** and the whole patch comes up at once. The server owns every number and players sync to it, so nobody compares config files. And it never makes weapons, armour or tools stackable, on purpose.
 
+{{shot screenshots/01-hero.jpg | An open inventory holding full stacks of 150 berries, mushrooms, resin and honey, and 2000 coins, at 213 of 300 weight | Eight stacks of 150 and a purse of 2000 coins: three times vanilla, and still under the carry limit.}}
+
 ---
 
-{{rune ᛞ | NEW IN {{version}} | KEYS STACK TOO | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | WHAT YOU CARRY FOLLOWS THE SERVER | 8b1e1e}}
 
-**Everything that isn't gear now stacks.** Items the game keeps at one each now stack to **{{gen single}}**.
+**What you already carry follows a changed setting at once.** Until now a new stack size or weight reached only items you picked up afterwards: a stack in your pack, a chest or on the ground kept the size and weight it was born with until you logged out and in again. Now every stack you hold, store or have dropped takes the new numbers the moment the setting changes, and the weight in the corner of your inventory with them.
 
-| Now stacks | Was |
+{{shot screenshots/02-live-update.jpg | An open inventory with a stack of 600 resin in one slot under a cap of 1000, shown as 600 of 1000 | Resin was held at 150; Stack Size Overrides was set to Resin:1000 with the inventory open, and the stack grew to 600 in one slot.}}
+
+| Now | Was |
 |---|---|
-| 🗝️ **Keys**: Swamp Key, Sealbreaker, Hildir's three keys, and modded keys | one each |
-| 🍯 **Mead bases** and barley wine base | one each |
-| 🍖 **Feasts**, 🐉 **the Dragon Egg**, Hildir's chests, Dyrnwyn fragments, saddles, the barber kit | one each |
-| ⚔️ **Weapons, armour and tools**, and anything with durability or styles | **still never stack** |
+| 🎒 **Held, stored and dropped stacks** follow a changed stack size or weight at once | only items you picked up afterwards did, until you relogged |
+| 🛡️ **A lowered stack size never deletes items.** A stack above the new size stays whole, saved and loaded; it just takes no more | vanilla trims a stack to its size when a pack or chest loads: the excess was lost |
+| 📝 **The server's config file, edited on disk, reaches every player** within a second, with no restart | the server had to be restarted |
+| ⌨️ **Typing a setting applies it once** you stop typing | every keystroke swept every item |
+| 🌍 **The Harvest All hint and message speak ten languages**: the game's own, machine-translated | English only |
+| 🤝 **Required on the server and every player.** A player without StackIT, or on another version, is turned away at the door | a player without it could join, and load a 1000-stack back down to vanilla's |
 
-🔹 {{key Single Items Stack Size}} sets the size; 1 puts them back to one each · 🔹 {{key Stack Size Overrides}} now reach these items too · 🔹 Ships its debug symbols (`StackIT.pdb`) for clearer error reports · 🔹 **Update together:** server and every client run {{version}}
+🔹 **Update together:** server and every client run {{version}}; older ones are refused · 🔹 {{key Verbose Logging}} is now yours alone
 
 ---
 
@@ -46,8 +53,8 @@ It also stops you pressing E forty times in a berry patch: **hold Shift** and th
 |---|---|---|
 | 🪶 | you add it to an **existing world** | stacks are **{{gen stack}}** and items weigh **{{gen weight}}** from the first launch. That is deliberate: bigger stacks are only worth having if you can carry them. Set {{key Weight Multiplier}} to `1.0` for vanilla weights. |
 | 🏃 | you **sprint** with Shift | Shift is also the Harvest All key: press Use on a bush while still running and you take the whole patch. Change {{key Harvest All Modifier}}, or set {{key Harvest All}} to `false`. |
-| 🤝 | you play on a **server** | install it on the server **and** every player. The server asks for its own StackIT version, so a player on another one is asked to update rather than play with different numbers. |
-| 🔄 | you **update** an older StackIT | your settings carry over, and the per-resource, per-item and weight-bonus settings ship switched off. Nothing moves until you set them. Keys and other single items start stacking at once; set {{key Single Items Stack Size}} to 1 to keep them at one. |
+| 🤝 | you play on a **server** | install it on the server **and** every player. StackIT is required on both ends: a player without it, or on another version, is turned away and asked to update, rather than play with different numbers or load a stack back down to vanilla's size. |
+| 🔄 | you **update** an older StackIT | your settings carry over, and nothing moves until you change one. Every player and the server must update together: 0.4.0 refuses 0.3.x. |
 | 🛡️ | you want **stackable swords** | StackIT will never stack weapons, armour or tools. Chapter I says why. |
 
 ---
@@ -209,9 +216,9 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 
 | Works on its own | Decided by the server | Yours alone |
 |---|---|---|
-| single player and dedicated servers, no extra setup | every stack, weight, carry and pickup setting, pushed on connect and again whenever an admin changes one, no restart | {{key Harvest All Modifier}} |
+| single player and dedicated servers, no extra setup | every stack, weight, carry and pickup setting, pushed on connect and again whenever an admin changes one or the server's config file is edited, no restart | {{key Harvest All Modifier}} · {{key Verbose Logging}} |
 
-> ⚠️ **Versions must match.** The server asks for its own StackIT version; a player on another one is asked to update. {{key Lock Configuration}} (on by default) stops players editing their own copy for bigger stacks. StackIT touches item prefabs only: it never writes to your save.
+> ⚠️ **Versions must match, and everyone needs it.** A player without StackIT, or on another version, is turned away and asked to update. StackIT changes the stack size and weight of items in the game and never writes to your save.
 
 ---
 
@@ -225,7 +232,6 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 | Section | Setting | What it does |
 |---|---|---|
 | 1 - General | {{key Lock Configuration}} | only admins change the settings |
-| 1 - General | {{key Verbose Logging}} | log what was applied on each re-apply |
 | 2 - Settings | {{key Stack Multiplier}} | the global stack multiplier |
 | 2 - Settings | {{key Max Stack Size}} | the ceiling |
 | 2 - Settings | {{key Single Items Stack Size}} | stack size for items the game keeps at one each (1 = leave them at one) |
@@ -249,7 +255,21 @@ Every list takes either the **prefab name** (`Wood`) or the **shared name token*
 
 | Section | Settings |
 |---|---|
+| **1 - General** | {{key Verbose Logging}}: what is logged is a personal choice |
 | **7 - Pickup** | {{key Harvest All Modifier}}: a keybind is a matter of taste and keyboard, not balance |
+
+</details>
+
+---
+
+{{rune ᛗ | LANGUAGES | TEN, MACHINE-TRANSLATED | 1f4e79}}
+
+The Harvest All hint (`[Shift + E] Harvest all`) and the message when a harvest hits its cap speak the game's own language: English, German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean and Japanese. **The translations are machine-made and no native speaker has reviewed them.**
+
+<details>
+<summary>🌐 <b>Fix a word, or add your language</b></summary>
+
+Put a file at `BepInEx/config/StackIT/Translations/<Language>/anything.json`, with the game's own language folder name (`German`, `Portuguese_Brazilian`, `Chinese_Trad` ...). It holds only the words you change, later files win, a value of `""` means "not translated yet", an unknown word is ignored with a warning, and a broken file is skipped with a warning. `TEMPLATE-English.json` beside it lists every word. **What stays English:** setting names and descriptions (they are file keys), the log, and the console.
 
 </details>
 

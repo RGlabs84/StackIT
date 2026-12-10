@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>StackIT</AssemblyName>
     <Description>Valheim mod for server-synced item stack sizes, item weights and carry capacity.</Description>
-    <Version>0.3.3</Version>
+    <Version>0.4.0</Version>
     <Authors>Wubarrk</Authors>
     <Copyright>Copyright (c) 2026 Wubarrk</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -65,6 +65,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The test rigs (the client driver's sources, the offline check) never ship: they compile against this DLL. -->
+    <Compile Remove="tools\**" />
+    <!-- 9L: the built-in languages, embedded as StackIT.Translations.<Language>.json (StackITLocalization.cs). -->
+    <EmbeddedResource Include="Translations\**\stackit.json" LogicalName="StackIT.Translations.$([System.String]::Copy('%(RecursiveDir)').Replace('\','').Replace('/','')).json" />
     <Compile Include="..\libs-Tools\ServerSync.cs" Link="Libs\ServerSync.cs" />
   </ItemGroup>
 </Project>

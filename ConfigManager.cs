@@ -71,15 +71,20 @@ namespace StackIT
             {
                 DisplayName = Plugin.ModName,
                 CurrentVersion = Plugin.ModVersion,
-                MinimumRequiredVersion = Plugin.ModVersion
+                MinimumRequiredVersion = Plugin.ModVersion,
+
+                // Owner, 2026-12-10: required on both ends. A client without StackIT loads a 1000-stack and
+                // clamps it to the vanilla cap (Inventory.AddItem), which deletes items, so it is refused.
+                ModRequired = true
             };
 
             ServerConfigLocked = config.Bind(SectionGeneral, "Lock Configuration", true,
                 "If on, the configuration is locked and can be changed by server admins only.");
             _configSync.AddLockingConfigEntry(ServerConfigLocked);
 
-            VerboseLogging = Sync(config.Bind(SectionGeneral, "Verbose Logging", false,
-                "Logs a summary every time stack sizes and weights are re-applied. Useful when tuning overrides."));
+            // A logging switch is a personal choice, not gameplay, so it stays on this machine (hard rule 4).
+            VerboseLogging = config.Bind(SectionGeneral, "Verbose Logging", false,
+                "Logs a summary every time stack sizes and weights are re-applied. Useful when tuning overrides. Not server-synced.");
 
             // --- Stacking -----------------------------------------------------------------
             StackMultiplier = Sync(config.Bind(SectionStacks, "Stack Multiplier", 3.0f,
@@ -207,14 +212,48 @@ namespace StackIT
             return entry;
         }
 
+        // A change is not applied the moment it arrives. Typing "Resin:1000" into a config window fires one change
+        // per keystroke, and a joining client receives every synced entry in one go; each one used to re-parse
+        // every list and sweep every item prefab. Changes now mark the settings dirty, and Tick applies them once
+        // they have been quiet for a moment.
+        private const float SettleSeconds = 0.3f;
+        private static bool _dirty;
+        private static float _dirtyAt;
+
         private static void OnSettingChanged(object sender, EventArgs args)
         {
-            RefreshParsedLists();
-            ItemManager.Apply();
+            _dirty = true;
+            _dirtyAt = Time.unscaledTime;
+        }
+
+        /// <summary>Called every frame from the plugin: applies pending changes once they have settled.</summary>
+        public static void Tick()
+        {
+            if (_dirty && Time.unscaledTime - _dirtyAt >= SettleSeconds)
+            {
+                ItemManager.Apply();
+            }
+        }
+
+        /// <summary>Re-parses the list settings if any setting changed since they were last read.</summary>
+        public static void RefreshIfDirty()
+        {
+            if (_dirty)
+            {
+                RefreshParsedLists();
+            }
+        }
+
+        /// <summary>True on a server, a host, or a client that has not joined: the side whose cfg file is the truth.</summary>
+        public static bool IsSourceOfTruth
+        {
+            get { return _configSync != null && _configSync.IsSourceOfTruth; }
         }
 
         private static void RefreshParsedLists()
         {
+            _dirty = false;
+
             _stackExclusions = ParseNameList(StackExcludedItems.Value);
             _weightExclusions = ParseNameList(WeightExcludedItems.Value);
             _stackOverrides = ParseOverrides(StackSizeOverrides.Value, "Stack Size Overrides");

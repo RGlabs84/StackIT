@@ -1,8 +1,8 @@
 {
     "name": "StackIT",
-    "version_number": "0.3.3",
+    "version_number": "0.4.0",
     "website_url": "https://ravenirongames.com/",
-    "description": "Server-synced stack, weight and pickup control for Valheim. Tune stacks per resource (wood 3x, metal 2x), cut item weights by a percentage, raise carry capacity, and hold Shift to harvest a whole berry patch",
+    "description": "Per-resource stacks, percentage weight cuts, more carry capacity and Shift to harvest a whole berry patch, all set by the server and applied live, even to what you already carry. Needed on the server and every player.",
     "dependencies": [
         "denikson-BepInExPack_Valheim-5.4.2360"
     ]

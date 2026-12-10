@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "repo": "https://github.com/RGlabs84/StackIT",
+  "plan": {
+    "new_in": [
+      {
+        "id": "live-update",
+        "claim": "What you already carry follows a changed setting at once",
+        "visible": true
+      },
+      {
+        "id": "keep-items",
+        "claim": "A lowered stack size never deletes items",
+        "visible": false,
+        "why": "a rule about saving and loading; nothing on screen differs until items would have been lost"
+      },
+      {
+        "id": "config-file",
+        "claim": "The server's config file, edited on disk, reaches every player",
+        "visible": false,
+        "why": "a file edit on the server's disk; the player only sees the result, which the live-update picture shows"
+      },
+      {
+        "id": "typing",
+        "claim": "Typing a setting applies it once",
+        "visible": false,
+        "why": "a timing rule inside the config window's typing; a still picture cannot show it"
+      },
+      {
+        "id": "languages",
+        "claim": "The Harvest All hint and message speak ten languages",
+        "visible": false,
+        "why": "two short hover words; the ten languages are proven by the in-game text check, not by a picture"
+      },
+      {
+        "id": "required",
+        "claim": "Required on the server and every player",
+        "visible": false,
+        "why": "a rule about who may join; its only picture is the game's own refusal screen on a second client"
+      }
+    ],
+    "windows": []
+  },
+  "shots": [
+    {
+      "file": "screenshots/01-hero.jpg",
+      "sha256": "b24f99e40000f4bcac6a630b89db0c586920e7d350265c3d2f89c98a41f465ac",
+      "kind": "hero",
+      "covers": "hero",
+      "shows": "the top-left of an open inventory: eight stacks of 150 berries, mushrooms, resin and honey, and 2000 of 2997 coins, at 213 of 300 weight",
+      "mod_version": "0.4.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-10",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/stackit-autotest/run-autotest.ps1",
+      "dll_sha256": "f3db86e4e1e08a293b527a982c08d118c3c4afedd970a5ad6c7f738cf209242e",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "claim": "Carry more of it, carry it further"
+    },
+    {
+      "file": "screenshots/02-live-update.jpg",
+      "sha256": "08063d1e6f74f6ec35b6f1d97dbcaac5000886c5b2e0c97b862bea80b7f5e955",
+      "kind": "new-in",
+      "covers": "live-update",
+      "shows": "the top-left of an open inventory: a stack of 600 resin in one slot under a cap of 1000 after the setting was changed with the inventory open",
+      "mod_version": "0.4.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-10",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/stackit-autotest/run-autotest.ps1",
+      "dll_sha256": "f3db86e4e1e08a293b527a982c08d118c3c4afedd970a5ad6c7f738cf209242e",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    }
+  ]
+}

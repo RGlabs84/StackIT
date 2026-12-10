@@ -21,6 +21,10 @@ namespace StackIT
 
         public static void Apply()
         {
+            // A setting that changed a moment ago is parsed here, so the postfixes that call Apply directly
+            // never run on lists that are one edit behind.
+            ConfigManager.RefreshIfDirty();
+
             HashSet<string> visited = new HashSet<string>();
             int count = 0;
 
@@ -41,6 +45,13 @@ namespace StackIT
                 Plugin.Log.LogInfo(
                     $"Applied stack x{ConfigManager.StackMultiplier.Value} and weight x{ConfigManager.WeightMultiplier.Value}"
                     + $"{ConfigManager.DescribeExtras()} to {count} item prefabs.");
+            }
+
+            // The prefabs are only what NEW items copy. Items that already exist keep their own copy of
+            // the stack cap and weight, so they are brought up to date here.
+            if (count > 0)
+            {
+                LiveSync.Run();
             }
         }
 

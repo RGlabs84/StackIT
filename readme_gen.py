@@ -21,6 +21,7 @@ RUNE_SEALS = {
     "ᛃ": "the ledger of numbers",
     "ᚠ": "the toolbox",
     "ᚷ": "multiplayer",
+    "ᛗ": "the folk: the ten languages",
     "ᛚ": "the settings",
     "ᛟ": "the credits",
 }

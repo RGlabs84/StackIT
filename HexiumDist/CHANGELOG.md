@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0] - What You Carry Follows The Server
+
+### Fixed
+
+- **A changed setting now reaches what you already carry.** 0.3.3 rewrote only the item prefabs, which only items created afterwards copy: a stack in your pack, a chest or on the ground kept the stack size and weight it was born with until you logged out and in, and a pack's cached total weight was never recalculated. Held, stored and dropped stacks now take a new stack size or weight at once, and the weight readout follows. Shown in game: with `Stack Size Overrides = Resin:1000` set while playing, a held stack of Resin went from a cap of 150 to 1000, and a Weight Reduction Bonus of 50 halved the held weight (15 to 7.5); on 0.3.3 the same checks fail.
+- **A lowered stack size no longer deletes items.** Vanilla trims a stack to its size when a pack or chest loads, so lowering a size, or loading a chest in a game without StackIT, lost the excess. A stack above its size now stays whole, saved and loaded; it just takes no more.
+- **Typing a setting applies it once**, after you stop typing, instead of sweeping every item per keystroke and logging a warning for half-typed text.
+
+### Added
+
+- **The server's config file, edited on disk, reaches every player within a second**, with no restart. A client that leaves a server gets its own values back (and its own file).
+- **Ten languages for the Harvest All hint and message** (English, German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean, Japanese). Machine-translated, not reviewed by a native speaker. Override files: `BepInEx/config/StackIT/Translations/<Language>/*.json`; `TEMPLATE-English.json` lists every word.
+- **StackIT is required on the server and every player.** A player without it, or on another version, is turned away. Every 0.3.x client is refused by 0.4.0.
+
+### Changed
+
+- **Verbose Logging is now local** (it was server-synced): what is logged is a personal choice.
+- The store page moved to README schema v4.1 with recorded screenshots.
+
 ## [0.3.3]
 
 - **Everything that isn't gear stacks.** Items the game keeps at one each now stack to **Single Items Stack Size** (new, server-synced, default 50; 1 = leave them at one): keys (Swamp Key, Sealbreaker, Hildir's keys, and modded keys), mead bases and barley wine base, feasts, the Dragon Egg, Hildir's chests, Dyrnwyn fragments, saddles, the barber kit. Up to 0.3.2 anything that did not stack in vanilla was treated like gear and left at one.

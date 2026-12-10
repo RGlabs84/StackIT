@@ -10,13 +10,16 @@ LAYOUT (the 0.3.2 zip's, plus the PDB)
     plugins/StackIT.dll + StackIT.pdb (studio rule, 2026-11-20)                                -> the zip
 
     The fold copies bin/Release/net48/StackIT.dll and .pdb into HexiumDist/plugins/. README.md is FORGED from README.src.md
-    (README schema v3.1, ../libs-Tools/readme-forge/forge_readme.py) at every fold; never edit it by hand.
+    (README schema v4.1, ../libs-Tools/readme-forge/forge_readme.py --schema 4) at every fold; never edit it by hand.
 
 USAGE
-    dotnet build -c Release && python3 fold-package.py     forge the README, stage the build, fold, verify
-    python3 fold-package.py --check-badges                 ... and fetch every badge once (200 + SVG)
-    python3 fold-package.py --out-dir DIR                  write the zip to DIR instead (trial builds)
-    python3 fold-package.py --force                        rebuild a zip that exists
+    dotnet build -c Release && python -X utf8 fold-package.py     forge the README, stage the build, fold, verify
+    python -X utf8 fold-package.py --check-badges                 ... and fetch every badge once (200 + SVG)
+    python -X utf8 fold-package.py --out-dir DIR                  write the zip to DIR instead (trial builds)
+    python -X utf8 fold-package.py --force                        rebuild a zip that exists
+
+ORDER (Order of Ops v1, steps 4 then 12): the final DLL and PDB are STAGED first, then the page is forged (the forge checks every
+screenshot against the staged DLL), then the zip is made and checked.
 
 IT REFUSES TO FOLD when: the versions disagree; the build is missing, older than the source, or a Debug build; the PDB
 does not match the DLL or records a full path; the README or CHANGELOG does not name the version.
@@ -56,6 +59,7 @@ HEX = os.path.join(ROOT, "HexiumDist")
 BUILT_DLL = os.path.join(ROOT, "bin", "Release", "net48", f"{NAME}.dll")
 BUILT_PDB = os.path.join(ROOT, "bin", "Release", "net48", f"{NAME}.pdb")
 FORGE = os.path.join(LIBS, "readme-forge", "forge_readme.py")
+STORE_TEXTS = os.path.join(LIBS, "readme-forge", "check_store_texts.py")
 
 ENTRIES = ["manifest.json", "icon.png", "README.md", "CHANGELOG.md", "LICENSE.md",
            f"plugins/{NAME}.dll", f"plugins/{NAME}.pdb"]
@@ -218,12 +222,17 @@ def validate():
 
     readme = text(os.path.join(HEX, "README.md"))
     need(readme.startswith("<!-- README schema v3 -->"), "README line 1 must be the schema v3 marker (forge it)")
+    lines = readme.split("\n")
+    need(len(lines) > 2 and lines[2].strip() == "<!-- README schema v4 -->", "README line 3 must be the schema v4 marker (forged with --schema 4)")
+    need(len(readme.encode("utf-8")) <= 100000, "README is over Thunderstore's 100,000 characters")
+    need(len(text(os.path.join(HEX, "CHANGELOG.md")).encode("utf-8")) <= 100000, "CHANGELOG is over Thunderstore's 100,000 characters")
     need("](#" not in readme and '<a href="#' not in readme, "README has jump links (stores break them)")
     need(re.search(r"!\[[^\]]*\]\((?!https://)", readme) is None, "README has an image without an https:// address")
     need(f"VERSION-{v.replace('-', '--')}-" in readme, f"README VERSION badge does not say {v}")
     need(f"NEW_IN_{v.replace('-', '--')}-" in readme, f"README has no NEW IN {v} banner")
     changelog = text(os.path.join(HEX, "CHANGELOG.md"))
     need(f"## [{v}]" in changelog, f"CHANGELOG has no '## [{v}]' section")
+    need(changelog.startswith("# Changelog"), "CHANGELOG must start with '# Changelog' (Hexium's versions page reads it)")
 
     release = re.fullmatch(r"\d+\.\d+\.\d+", v) is not None
     notes.append("RELEASE: one zip for Hexium AND Thunderstore" if release
@@ -265,13 +274,6 @@ def main(argv):
         out_dir = os.path.abspath(argv[argv.index("--out-dir") + 1])
         os.makedirs(out_dir, exist_ok=True)
 
-    forge = [sys.executable, "-I", "-B", FORGE, os.path.join(ROOT, "README.src.md"), os.path.join(HEX, "README.md"),
-             "--manifest", os.path.join(HEX, "manifest.json"),
-             "--code-root", ROOT] + (["--check-badges"] if "--check-badges" in argv else [])
-    if subprocess.run(forge).returncode != 0:
-        print("NOT FOLDING - the README did not forge")
-        return 1
-
     # A frozen zip is checked for nothing and touched by nothing, its staged files included.
     version = json.loads(text(os.path.join(HEX, "manifest.json"))).get("version_number", "")
     release = re.fullmatch(r"\d+\.\d+\.\d+", version) is not None
@@ -281,11 +283,26 @@ def main(argv):
               "an uploaded version is frozen, bump the version instead)")
         return 0
 
+    # 1. stage the final DLL and PDB: the forge compares every screenshot's build with the DLL beside the manifest
     errors = stage()
-    if not errors:
-        _, release, errors, notes = validate()
-        for note in notes:
-            print("note:", note)
+    if errors:
+        print("NOT FOLDING - fix these first:")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    # 2. forge the page (schema v4: recorded screenshots)
+    forge = [sys.executable, "-X", "utf8", "-I", "-B", FORGE, os.path.join(ROOT, "README.src.md"), os.path.join(HEX, "README.md"),
+             "--manifest", os.path.join(HEX, "manifest.json"), "--schema", "4",
+             "--code-root", ROOT] + (["--check-badges"] if "--check-badges" in argv else [])
+    if subprocess.run(forge).returncode != 0:
+        print("NOT FOLDING - the README did not forge")
+        return 1
+
+    # 3. validate and fold
+    _, release, errors, notes = validate()
+    for note in notes:
+        print("note:", note)
     if errors:
         print("NOT FOLDING - fix these first:")
         for e in errors:
@@ -294,6 +311,12 @@ def main(argv):
 
     fold(out_path)
     describe(out_path)
+
+    # 4. the store texts: README and CHANGELOG each under 100,000, the changelog in the format Hexium's versions page reads
+    texts = subprocess.run([sys.executable, "-X", "utf8", "-I", "-B", STORE_TEXTS, out_path])
+    if texts.returncode != 0:
+        print("STORE TEXTS FAILED - do not upload this zip")
+        return 1
     print("Upload this same zip to Hexium AND Thunderstore." if release else "Pre-release: upload to Hexium only.")
     return 0
 
